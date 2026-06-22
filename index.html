@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razors Edge Barber Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1a1a1a',
+            secondary: '#8b1a1a',
+            accent: '#c9a961',
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #f5f1e8; margin: 0; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Oswald', sans-serif; }
+    .animate-on-scroll { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+    /* Layout guard: force all top-level elements to stack vertically */
+    body > header, body > section, body > footer, body > nav,
+    #lp-root > header, #lp-root > section, #lp-root > footer, #lp-root > nav {
+      display: block !important;
+      width: 100% !important;
+      float: none !important;
+    }
+    #lp-root {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+      overflow-x: hidden !important;
+    }
+  </style>
+</head>
+<body style="display:block; width:100%; margin:0; padding:0;">
+<div id="lp-root">
+<header class="sticky top-0 z-50 backdrop-blur-xl bg-[#f5f1e8]/90 border-b border-[#1a1a1a]/10">
+  <nav class="max-w-6xl mx-auto px-6 sm:px-8 py-4 flex items-center justify-between">
+    <a href="#hero" class="flex items-center gap-2 group">
+      <span class="w-9 h-9 rounded-full bg-[#1a1a1a] flex items-center justify-center border-2 border-[#c9a961]">
+        <i data-lucide="scissors" class="w-4 h-4 text-[#c9a961]"></i>
+      </span>
+      <span class="font-['Oswald'] text-xl tracking-widest uppercase text-[#1a1a1a]">Razors Edge<span class="text-[#8b1a1a]">.</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#services" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a] hover:text-[#8b1a1a] transition">Services</a>
+      <a href="#about" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a] hover:text-[#8b1a1a] transition">About</a>
+      <a href="#process" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a] hover:text-[#8b1a1a] transition">How It Works</a>
+      <a href="#gallery" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a] hover:text-[#8b1a1a] transition">Gallery</a>
+      <a href="#testimonials" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a] hover:text-[#8b1a1a] transition">Reviews</a>
+      <a href="tel:6812383150" class="font-['Oswald'] text-sm uppercase tracking-widest bg-[#1a1a1a] text-[#f5f1e8] px-5 py-2.5 rounded-sm border border-[#c9a961] hover:bg-[#8b1a1a] hover:border-[#8b1a1a] transition flex items-center gap-2">
+        <i data-lucide="phone" class="w-4 h-4"></i> (681) 238-3150
+      </a>
+    </div>
+
+    <button id="menu-toggle" class="md:hidden text-[#1a1a1a]" aria-label="Toggle menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-[#1a1a1a]/10 bg-[#f5f1e8]">
+    <div class="px-6 py-4 flex flex-col gap-4">
+      <a href="#services" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a]">Services</a>
+      <a href="#about" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a]">About</a>
+      <a href="#process" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a]">How It Works</a>
+      <a href="#gallery" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a]">Gallery</a>
+      <a href="#testimonials" class="font-['Inter'] text-sm uppercase tracking-wider text-[#1a1a1a]">Reviews</a>
+      <a href="tel:6812383150" class="font-['Oswald'] text-sm uppercase tracking-widest bg-[#1a1a1a] text-[#f5f1e8] px-5 py-3 rounded-sm text-center border border-[#c9a961]">Call (681) 238-3150</a>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var btn = document.getElementById('menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if(btn && menu){ btn.addEventListener('click', function(){ menu.classList.toggle('hidden'); }); }
+    })();
+  </script>
+</header>
+
+<section id="hero" class="relative bg-[#f5f1e8] overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #1a1a1a 0, #1a1a1a 1px, transparent 0, transparent 12px);"></div>
+
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 py-20 md:py-28 lg:py-32 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative">
+    
+    <div class="order-2 lg:order-1">
+      <div class="inline-flex items-center gap-2 mb-8 px-4 py-2 border border-[#1a1a1a]/20 bg-[#1a1a1a]/5 rounded-sm">
+        <span class="w-2 h-2 bg-[#8b1a1a] rounded-full animate-pulse"></span>
+        <span class="font-['Inter'] text-xs uppercase tracking-[0.2em] text-[#1a1a1a]">Walk-Ins Welcome</span>
+      </div>
+
+      <h1 class="font-['Oswald'] text-5xl md:text-6xl lg:text-7xl font-bold uppercase leading-[0.95] text-[#1a1a1a] mb-6">
+        Sharp Cuts.<br>
+        <span class="text-[#8b1a1a]">Classic</span> Style.
+      </h1>
+
+      <div class="flex items-center gap-3 mb-6">
+        <div class="h-[2px] w-12 bg-[#c9a961]"></div>
+        <span class="font-['Oswald'] text-sm uppercase tracking-[0.3em] text-[#1a1a1a]/70">Razors Edge by Brad</span>
+      </div>
+
+      <p class="font-['Inter'] text-lg leading-relaxed text-[#1a1a1a]/80 mb-10 max-w-xl">
+        A traditional barber shop in Beckley, WV serving men and boys with clean fades, hot shaves, and beard trims. No appointments. No fuss. Just consistent, quality barbering at honest prices — the way it's always been done.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 mb-10">
+        <a href="tel:6812383150" class="group inline-flex items-center justify-center gap-3 bg-[#1a1a1a] text-[#f5f1e8] px-8 py-4 rounded-sm border-2 border-[#1a1a1a] hover:bg-[#8b1a1a] hover:border-[#8b1a1a] transition-all font-['Oswald'] uppercase tracking-widest text-sm">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          Call The Shop
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <a href="#services" class="inline-flex items-center justify-center gap-3 bg-transparent text-[#1a1a1a] px-8 py-4 rounded-sm border-2 border-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-[#f5f1e8] transition-all font-['Oswald'] uppercase tracking-widest text-sm">
+          <i data-lucide="scissors" class="w-4 h-4"></i>
+          View Services
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 pt-8 border-t border-[#1a1a1a]/15">
+        <div class="flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#8b1a1a]"></i>
+          <span class="font-['Inter'] text-sm text-[#1a1a1a]">Beckley, West Virginia</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4 text-[#8b1a1a]"></i>
+          <span class="font-['Inter'] text-sm text-[#1a1a1a]">Men & Boys</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <i data-lucide="star" class="w-4 h-4 fill-[#c9a961] text-[#c9a961]"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-[#c9a961] text-[#c9a961]"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-[#c9a961] text-[#c9a961]"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-[#c9a961] text-[#c9a961]"></i>
+          <i data-lucide="star" class="w-4 h-4 fill-[#c9a961] text-[#c9a961]"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2 relative">
+      <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#1a1a1a] rounded-sm"></div>
+      <div class="absolute -bottom-4 -right-4 w-full h-full bg-[#8b1a1a] rounded-sm"></div>
+      <div class="relative overflow-hidden rounded-sm">
+        <img src="https://placehold.co/800x1000?text=Vintage+barbershop+interior+with+leather+chair+straight+razor+and+classic+barber+pole+in+Beckley+West+Virginia" alt="Traditional barbershop interior with vintage leather chair, straight razor, hot towel, and classic red and white barber pole at Razors Edge by Brad in Beckley West Virginia" class="w-full h-[500px] md:h-[600px] object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a1a]/60 via-transparent to-transparent"></div>
+        
+        <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+          <div>
+            <div class="font-['Oswald'] text-xs uppercase tracking-[0.3em] text-[#c9a961] mb-1">Est. Tradition</div>
+            <div class="font-['Oswald'] text-2xl uppercase text-[#f5f1e8]">Brad's Chair</div>
+          </div>
+          <div class="w-12 h-12 bg-[#c9a961] rounded-full flex items-center justify-center">
+            <i data-lucide="scissors" class="w-5 h-5 text-[#1a1a1a]"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden md:block absolute -left-8 top-12 bg-[#1a1a1a] text-[#f5f1e8] px-5 py-4 rounded-sm shadow-2xl rotate-[-4deg]">
+        <div class="font-['Oswald'] text-xs uppercase tracking-widest text-[#c9a961]">No Appointment</div>
+        <div class="font-['Oswald'] text-lg uppercase">Just Walk In</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+    (function(){
+      var btn = document.getElementById('menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      if(btn && menu){ btn.addEventListener('click', function(){ menu.classList.toggle('hidden'); }); }
+    })();
+  </script>
+
+<section id="services" class="py-20 md:py-28 lg:py-32 bg-[#1a1a1a] text-[#f5f1e8]">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="text-center mb-16 animate-on-scroll">
+      <span class="inline-block text-sm uppercase tracking-[0.3em] text-[#c9a961] mb-4" style="font-family: 'Inter', sans-serif;">— The Chair Awaits —</span>
+      <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight" style="font-family: 'Oswald', sans-serif;">Services at <span class="text-[#c9a961]">Razors Edge</span></h2>
+      <p class="text-lg leading-relaxed mt-6 max-w-2xl mx-auto text-[#f5f1e8]/70" style="font-family: 'Inter', sans-serif;">Traditional barbering done right. No appointments. No fuss. Just sharp cuts and clean shaves at honest prices.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="group bg-[#0f0f0f] border border-[#c9a961]/20 rounded-2xl p-8 hover:border-[#c9a961] transition-all duration-500 hover:-translate-y-2 animate-on-scroll">
+        <div class="w-16 h-16 rounded-full bg-[#c9a961]/10 border-2 border-[#c9a961] flex items-center justify-center mb-6 group-hover:bg-[#c9a961] transition-colors duration-500">
+          <i data-lucide="scissors" class="w-7 h-7 text-[#c9a961] group-hover:text-[#1a1a1a] transition-colors duration-500"></i>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-4 tracking-wide" style="font-family: 'Oswald', sans-serif;">Haircuts</h3>
+        <ul class="space-y-3 text-[#f5f1e8]/80" style="font-family: 'Inter', sans-serif;">
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Classic men's cuts</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Fades — low, mid, high</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Mohawks & comb-overs</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Custom specialty styles</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Boys' cuts welcome</span></li>
+        </ul>
+      </div>
+
+      <div class="group bg-[#0f0f0f] border border-[#c9a961]/20 rounded-2xl p-8 hover:border-[#c9a961] transition-all duration-500 hover:-translate-y-2 animate-on-scroll relative md:-mt-6">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#8b1a1a] text-[#f5f1e8] text-xs uppercase tracking-widest px-4 py-1 rounded-full" style="font-family: 'Inter', sans-serif;">Most Requested</span>
+        <div class="w-16 h-16 rounded-full bg-[#c9a961]/10 border-2 border-[#c9a961] flex items-center justify-center mb-6 group-hover:bg-[#c9a961] transition-colors duration-500">
+          <i data-lucide="droplet" class="w-7 h-7 text-[#c9a961] group-hover:text-[#1a1a1a] transition-colors duration-500"></i>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-4 tracking-wide" style="font-family: 'Oswald', sans-serif;">Shaves</h3>
+        <ul class="space-y-3 text-[#f5f1e8]/80" style="font-family: 'Inter', sans-serif;">
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Full head shaves</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Hot towel shaves</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Straight razor clean-ups</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Neck & sideburn detailing</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Smooth, close finish</span></li>
+        </ul>
+      </div>
+
+      <div class="group bg-[#0f0f0f] border border-[#c9a961]/20 rounded-2xl p-8 hover:border-[#c9a961] transition-all duration-500 hover:-translate-y-2 animate-on-scroll">
+        <div class="w-16 h-16 rounded-full bg-[#c9a961]/10 border-2 border-[#c9a961] flex items-center justify-center mb-6 group-hover:bg-[#c9a961] transition-colors duration-500">
+          <i data-lucide="user-round" class="w-7 h-7 text-[#c9a961] group-hover:text-[#1a1a1a] transition-colors duration-500"></i>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-4 tracking-wide" style="font-family: 'Oswald', sans-serif;">Beard Services</h3>
+        <ul class="space-y-3 text-[#f5f1e8]/80" style="font-family: 'Inter', sans-serif;">
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Beard trims</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Precision shape-ups</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Line work & edging</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Haircut + beard combo</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-[#c9a961] mt-0.5 flex-shrink-0"></i><span>Mustache shaping</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="text-center mt-14 animate-on-scroll">
+      <a href="#contact" class="inline-flex items-center gap-3 bg-[#c9a961] text-[#1a1a1a] px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-[#f5f1e8] transition-colors" style="font-family: 'Oswald', sans-serif;">
+        Walk In Today <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-20 md:py-28 lg:py-32 bg-[#f5f1e8] text-[#1a1a1a]">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="relative animate-on-scroll">
+        <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#8b1a1a] rounded-2xl"></div>
+        <img src="https://placehold.co/600x720?text=Brad+barber+giving+a+classic+fade+haircut+inside+vintage+Beckley+West+Virginia+barbershop" alt="Brad the barber giving a classic fade haircut inside vintage Beckley West Virginia barbershop" class="relative w-full h-auto rounded-2xl object-cover shadow-2xl">
+        <div class="absolute -bottom-6 -right-6 bg-[#1a1a1a] text-[#c9a961] p-6 rounded-2xl shadow-2xl max-w-[200px]">
+          <div class="text-4xl font-bold" style="font-family: 'Oswald', sans-serif;">15+</div>
+          <div class="text-xs uppercase tracking-widest mt-1" style="font-family: 'Inter', sans-serif;">Years Behind the Chair</div>
+        </div>
+      </div>
+
+      <div class="animate-on-scroll">
+        <span class="inline-block text-sm uppercase tracking-[0.3em] text-[#8b1a1a] mb-4" style="font-family: 'Inter', sans-serif;">— Meet Brad —</span>
+        <h2 class="text-5xl md:text-6xl font-bold uppercase tracking-tight mb-6 leading-none" style="font-family: 'Oswald', sans-serif;">Traditional<br>Barbering.<br><span class="text-[#8b1a1a]">No Fuss.</span></h2>
+        <p class="text-lg leading-relaxed mb-6 text-[#1a1a1a]/80" style="font-family: 'Inter', sans-serif;">Razors Edge by Brad is a classic barber shop right here in Beckley, West Virginia. We've built our name on clean, consistent cuts and the kind of laid-back atmosphere that's hard to find anymore.</p>
+        <p class="text-lg leading-relaxed mb-8 text-[#1a1a1a]/80" style="font-family: 'Inter', sans-serif;">No appointment apps. No overpriced gimmicks. Just walk through the door, take a seat, and get a sharp cut at a fair price. We specialize in men's and boys' grooming — fades, classic cuts, beard trims, and shaves done the way they should be.</p>
+
+        <div class="grid grid-cols-2 gap-6 mb-8">
+          <div class="flex items-start gap-3">
+            <i data-lucide="door-open" class="w-6 h-6 text-[#8b1a1a] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-bold uppercase text-sm tracking-wide mb-1" style="font-family: 'Oswald', sans-serif;">Walk-Ins Welcome</h4>
+              <p class="text-sm text-[#1a1a1a]/70" style="font-family: 'Inter', sans-serif;">No appointments needed</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="wallet" class="w-6 h-6 text-[#8b1a1a] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-bold uppercase text-sm tracking-wide mb-1" style="font-family: 'Oswald', sans-serif;">Honest Pricing</h4>
+              <p class="text-sm text-[#1a1a1a]/70" style="font-family: 'Inter', sans-serif;">Affordable, no surprises</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="map-pin" class="w-6 h-6 text-[#8b1a1a] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-bold uppercase text-sm tracking-wide mb-1" style="font-family: 'Oswald', sans-serif;">Beckley, WV</h4>
+              <p class="text-sm text-[#1a1a1a]/70" style="font-family: 'Inter', sans-serif;">Locally owned & operated</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <i data-lucide="award" class="w-6 h-6 text-[#8b1a1a] mt-1 flex-shrink-0"></i>
+            <div>
+              <h4 class="font-bold uppercase text-sm tracking-wide mb-1" style="font-family: 'Oswald', sans-serif;">Consistent Cuts</h4>
+              <p class="text-sm text-[#1a1a1a]/70" style="font-family: 'Inter', sans-serif;">Same sharp result, every time</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:6812383150" class="inline-flex items-center gap-3 bg-[#1a1a1a] text-[#f5f1e8] px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:bg-[#8b1a1a] transition-colors" style="font-family: 'Oswald', sans-serif;">
+          <i data-lucide="phone" class="w-4 h-4"></i> (681) 238-3150
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="py-20 md:py-28 lg:py-32 bg-[#1a1a1a] text-[#f5f1e8] relative overflow-hidden">
+  <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #c9a961 0, #c9a961 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 relative">
+    <div class="text-center mb-20 animate-on-scroll">
+      <span class="inline-block text-sm uppercase tracking-[0.3em] text-[#c9a961] mb-4" style="font-family: 'Inter', sans-serif;">— The Walk-In Way —</span>
+      <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight" style="font-family: 'Oswald', sans-serif;">How It Works</h2>
+      <p class="text-lg leading-relaxed mt-6 max-w-2xl mx-auto text-[#f5f1e8]/70" style="font-family: 'Inter', sans-serif;">Four steps from sidewalk to sharp. That's it. No apps, no waitlists, no nonsense.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+      <div class="text-center animate-on-scroll">
+        <div class="relative inline-block mb-6">
+          <div class="w-24 h-24 rounded-full border-2 border-[#c9a961] flex items-center justify-center bg-[#0f0f0f]">
+            <i data-lucide="door-open" class="w-10 h-10 text-[#c9a961]"></i>
+          </div>
+          <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#8b1a1a] flex items-center justify-center font-bold text-[#f5f1e8]" style="font-family: 'Oswald', sans-serif;">01</span>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-3 tracking-wide" style="font-family: 'Oswald', sans-serif;">Stop By</h3>
+        <p class="text-[#f5f1e8]/70 leading-relaxed" style="font-family: 'Inter', sans-serif;">Swing into the shop in Beckley anytime during open hours. No call ahead required.</p>
+      </div>
+
+      <div class="text-center animate-on-scroll">
+        <div class="relative inline-block mb-6">
+          <div class="w-24 h-24 rounded-full border-2 border-[#c9a961] flex items-center justify-center bg-[#0f0f0f]">
+            <i data-lucide="armchair" class="w-10 h-10 text-[#c9a961]"></i>
+          </div>
+          <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#8b1a1a] flex items-center justify-center font-bold text-[#f5f1e8]" style="font-family: 'Oswald', sans-serif;">02</span>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-3 tracking-wide" style="font-family: 'Oswald', sans-serif;">Grab a Seat</h3>
+        <p class="text-[#f5f1e8]/70 leading-relaxed" style="font-family: 'Inter', sans-serif;">Kick back, relax, and shoot the breeze. We keep the atmosphere easy and the wait short.</p>
+      </div>
+
+      <div class="text-center animate-on-scroll">
+        <div class="relative inline-block mb-6">
+          <div class="w-24 h-24 rounded-full border-2 border-[#c9a961] flex items-center justify-center bg-[#0f0f0f]">
+            <i data-lucide="scissors" class="w-10 h-10 text-[#c9a961]"></i>
+          </div>
+          <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#8b1a1a] flex items-center justify-center font-bold text-[#f5f1e8]" style="font-family: 'Oswald', sans-serif;">03</span>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-3 tracking-wide" style="font-family: 'Oswald', sans-serif;">Get Your Cut</h3>
+        <p class="text-[#f5f1e8]/70 leading-relaxed" style="font-family: 'Inter', sans-serif;">Tell Brad what you want — fade, classic, beard trim, the works. We dial it in right.</p>
+      </div>
+
+      <div class="text-center animate-on-scroll">
+        <div class="relative inline-block mb-6">
+          <div class="w-24 h-24 rounded-full border-2 border-[#c9a961] flex items-center justify-center bg-[#0f0f0f]">
+            <i data-lucide="sparkles" class="w-10 h-10 text-[#c9a961]"></i>
+          </div>
+          <span class="absolute -top-2 -right-2 w-10 h-10 rounded-full bg-[#8b1a1a] flex items-center justify-center font-bold text-[#f5f1e8]" style="font-family: 'Oswald', sans-serif;">04</span>
+        </div>
+        <h3 class="text-2xl font-bold uppercase mb-3 tracking-wide" style="font-family: 'Oswald', sans-serif;">Walk Out Sharp</h3>
+        <p class="text-[#f5f1e8]/70 leading-relaxed" style="font-family: 'Inter', sans-serif;">Pay a fair price, head out looking fresh. Come back whenever you're ready again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="py-20 md:py-28 lg:py-32 bg-[#f5f1e8]">
+  <div class="max-w-6xl mx-auto px-6 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6 animate-on-scroll">
+      <div>
+        <span class="inline-block text-sm uppercase tracking-[0.3em] text-[#8b1a1a] mb-4" style="font-family: 'Inter', sans-serif;">— The Work —</span>
+        <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-[#1a1a1a]" style="font-family: 'Oswald', sans-serif;">Cuts From<br>the Chair</h2>
+      </div>
+      <p class="text-lg leading-relaxed max-w-md text-[#1a1a1a]/70" style="font-family: 'Inter', sans-serif;">A look at the fades, classic styles, and beard work coming out of Razors Edge in Beckley.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+      <div class="group relative overflow-hidden rounded-2xl aspect-square animate-on-scroll md:row-span-2 md:aspect-auto">
+        <img src="https://placehold.co/600x900?text=Crisp+high+fade+haircut+with+sharp+line+up+on+young+man+at+barbershop" alt="Crisp high fade haircut with sharp line up on young man at Razors Edge barbershop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-[#f5f1e8] translate-y-2 group-hover:translate-y-0 transition-transform">
+          <span class="text-xs uppercase tracking-widest text-[#c9a961]" style="font-family: 'Inter', sans-serif;">Signature Work</span>
+          <h3 class="text-2xl font-bold uppercase" style="font-family: 'Oswald', sans-serif;">High Fade</h3>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-2xl aspect-square animate-on-scroll">
+        <img src="https://placehold.co/500x500?text=Classic+gentleman+comb+over+haircut+with+side+part+at+traditional+barbershop" alt="Classic gentleman comb over haircut with side part at traditional barbershop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5 text-[#f5f1e8] translate-y-2 group-hover:translate-y-0 transition-transform">
+          <h3 class="text-xl font-bold uppercase" style="font-family: 'Oswald', sans-serif;">Comb Over</h3>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-2xl aspect-square animate-on-scroll">
+        <img src="https://placehold.co/500x500?text=Full+beard+shape+up+and+trim+with+straight+razor+detailing+on+bearded+man" alt="Full beard shape up and trim with straight razor detailing on bearded man at barbershop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5 text-[#f5f1e8] translate-y-2 group-hover:translate-y-0 transition-transform">
+          <h3 class="text-xl font-bold uppercase" style="font-family: 'Oswald', sans-serif;">Beard Shape-Up</h3>
+        </div>
+      </div>
+
+      <div class="group relative overflow-hidden rounded-2xl aspect-square col-span-2 md:col-span-2 animate-on-scroll">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-[#f5f1e8] translate-y-2 group-hover:translate-y-0 transition-transform">
+          <span class="text-xs uppercase tracking-widest text-[#c9a961]" style="font-family: 'Inter', sans-serif;">The Shop</span>
+          <h3 class="text-2xl font-bold uppercase" style="font-family: 'Oswald', sans-serif;">Inside Razors Edge</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="relative overflow-hidden py-20 md:py-28 lg:py-32" style="background-color: #1a1a1a;">
+  <div class="absolute top-0 left-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background-color: #8b1a1a;"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background-color: #c9a961;"></div>
+  <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #c9a961 0, #c9a961 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+
+  <div class="relative max-w-5xl mx-auto px-6 sm:px-8">
+    <div class="text-center mb-14">
+      <p class="text-sm uppercase tracking-[0.3em] mb-4" style="color: #c9a961; font-family: 'Inter', sans-serif;">Stop In or Call Ahead</p>
+      <h2 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight" style="font-family: 'Oswald', sans-serif;">
+        Ready For A <span style="color: #c9a961;">Sharp Cut?</span>
+      </h2>
+      <p class="text-lg leading-relaxed text-white/70 mt-6 max-w-2xl mx-auto" style="font-family: 'Inter', sans-serif;">
+        Walk in anytime — no appointment needed. Got a question? Give Brad a call.
+      </p>
+    </div>
+
+    <div class="flex items-center justify-center gap-3 mb-12">
+      <div class="h-px w-16" style="background: linear-gradient(to right, transparent, #c9a961);"></div>
+      <i data-lucide="scissors" class="w-5 h-5" style="color: #c9a961;"></i>
+      <div class="h-px w-16" style="background: linear-gradient(to left, transparent, #c9a961);"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+      <a href="tel:6812383150" class="group block bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all duration-300 hover:-translate-y-2 shadow-2xl text-center">
+        <div class="flex justify-center mb-5">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background-color: #8b1a1a;">
+            <i data-lucide="phone" class="w-7 h-7 text-white"></i>
+          </div>
+        </div>
+        <p class="text-xs uppercase tracking-[0.2em] mb-3" style="color: #c9a961; font-family: 'Inter', sans-serif;">Call Brad</p>
+        <p class="text-2xl text-white font-bold group-hover:text-[#c9a961] transition-colors mb-2" style="font-family: 'Oswald', sans-serif;">(681) 238-3150</p>
+        <p class="text-sm text-white/60" style="font-family: 'Inter', sans-serif;">Tap to call directly</p>
+      </a>
+
+      <div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-8 shadow-2xl text-center">
+        <div class="flex justify-center mb-5">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background-color: #8b1a1a;">
+            <i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+          </div>
+        </div>
+        <p class="text-xs uppercase tracking-[0.2em] mb-3" style="color: #c9a961; font-family: 'Inter', sans-serif;">Find The Shop</p>
+        <p class="text-2xl text-white font-bold mb-2" style="font-family: 'Oswald', sans-serif;">Beckley, WV</p>
+        <p class="text-sm text-white/60" style="font-family: 'Inter', sans-serif;">West Virginia</p>
+      </div>
+
+      <div class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-8 shadow-2xl text-center">
+        <div class="flex justify-center mb-5">
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background-color: #8b1a1a;">
+            <i data-lucide="scissors" class="w-7 h-7 text-white"></i>
+          </div>
+        </div>
+        <p class="text-xs uppercase tracking-[0.2em] mb-3" style="color: #c9a961; font-family: 'Inter', sans-serif;">No Appointments</p>
+        <p class="text-2xl text-white font-bold mb-2" style="font-family: 'Oswald', sans-serif;">Just Walk In</p>
+        <p class="text-sm text-white/60" style="font-family: 'Inter', sans-serif;">Grab a seat, get your cut</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="tel:6812383150" class="inline-flex items-center gap-3 py-4 px-10 rounded-xl font-bold text-base uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-1 shadow-xl hover:shadow-2xl"
+        style="background-color: #8b1a1a; font-family: 'Oswald', sans-serif;"
+        onmouseover="this.style.backgroundColor='#c9a961'; this.style.color='#1a1a1a';"
+        onmouseout="this.style.backgroundColor='#8b1a1a'; this.style.color='#ffffff';">
+        <i data-lucide="phone" class="w-5 h-5"></i>
+        <span>Call The Shop Now</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="relative overflow-hidden" style="background-color: #0d0d0d;">
+  <div class="absolute top-0 left-0 right-0 h-px" style="background: linear-gradient(to right, transparent, #c9a961, transparent);"></div>
+
+  <div class="max-w-6xl mx-auto px-6 sm:px-8 py-16 md:py-20">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background-color: #8b1a1a;">
+            <i data-lucide="scissors" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white leading-none" style="font-family: 'Oswald', sans-serif;">RAZORS EDGE</h3>
+            <p class="text-xs uppercase tracking-[0.3em]" style="color: #c9a961; font-family: 'Inter', sans-serif;">by Brad</p>
+          </div>
+        </div>
+        <p class="text-white/60 leading-relaxed max-w-md mb-6" style="font-family: 'Inter', sans-serif;">
+          A traditional barber shop in Beckley, WV. Clean classic cuts, sharp fades, and honest beard work — all in a laid-back, no-fuss atmosphere.
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border" style="border-color: #c9a961; background-color: rgba(201, 169, 97, 0.1);">
+          <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: #c9a961;"></span>
+          <span class="text-xs uppercase tracking-widest font-semibold" style="color: #c9a961; font-family: 'Inter', sans-serif;">Walk-Ins Welcome</span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-sm uppercase tracking-[0.25em] font-bold mb-5" style="color: #c9a961; font-family: 'Oswald', sans-serif;">The Shop</h4>
+        <ul class="space-y-3" style="font-family: 'Inter', sans-serif;">
+          <li><a href="#services" class="text-white/60 hover:text-[#c9a961] transition-colors duration-300 hover:-translate-y-px inline-block">Services</a></li>
+          <li><a href="#about" class="text-white/60 hover:text-[#c9a961] transition-colors duration-300 hover:-translate-y-px inline-block">About Brad</a></li>
+          <li><a href="#process" class="text-white/60 hover:text-[#c9a961] transition-colors duration-300 hover:-translate-y-px inline-block">How It Works</a></li>
+          <li><a href="#gallery" class="text-white/60 hover:text-[#c9a961] transition-colors duration-300 hover:-translate-y-px inline-block">Gallery</a></li>
+          <li><a href="#testimonials" class="text-white/60 hover:text-[#c9a961] transition-colors duration-300 hover:-translate-y-px inline-block">Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h4 class="text-sm uppercase tracking-[0.25em] font-bold mb-5" style="color: #c9a961; font-family: 'Oswald', sans-serif;">Get In Touch</h4>
+        <ul class="space-y-4" style="font-family: 'Inter', sans-serif;">
+          <li class="flex items-start gap-3 text-white/60">
+            <i data-lucide="map-pin" class="w-4 h-4 mt-1 flex-shrink-0" style="color: #c9a961;"></i>
+            <span>Beckley, West Virginia</span>
+          </li>
+          <li>
+            <a href="tel:6812383150" class="flex items-start gap-3 text-white/60 hover:text-[#c9a961] transition-colors">
+              <i data-lucide="phone" class="w-4 h-4 mt-1 flex-shrink-0" style="color: #c9a961;"></i>
+              <span>(681) 238-3150</span>
+            </a>
+          </li>
+          <li class="flex items-start gap-3 text-white/60">
+            <i data-lucide="clock" class="w-4 h-4 mt-1 flex-shrink-0" style="color: #c9a961;"></i>
+            <span>No appointment needed</span>
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-3 mt-6">
+          <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#c9a961] hover:border-[#c9a961] transition-all duration-300 hover:-translate-y-1">
+            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#c9a961] hover:border-[#c9a961] transition-all duration-300 hover:-translate-y-1">
+            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#c9a961] hover:border-[#c9a961] transition-all duration-300 hover:-translate-y-1">
+            <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </a>
+          <a href="#" aria-label="Google Reviews" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:text-[#c9a961] hover:border-[#c9a961] transition-all duration-300 hover:-translate-y-1">
+            <i data-lucide="star" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="flex items-center gap-4 mb-8">
+      <div class="h-px flex-grow bg-white/10"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: #8b1a1a;"></span>
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: #c9a961;"></span>
+        <span class="w-1.5 h-1.5 rounded-full" style="background-color: #8b1a1a;"></span>
+      </div>
+      <div class="h-px flex-grow bg-white/10"></div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm" style="font-family: 'Inter', sans-serif;">
+      <p class="text-white/40">© 2024 Razors Edge by Brad. All rights reserved.</p>
+      <p class="text-white/40 flex items-center gap-2">
+        <i data-lucide="scissors" class="w-3 h-3" style="color: #c9a961;"></i>
+        <span>Sharp cuts. Classic style. Beckley, WV.</span>
+      </p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+  lucide.createIcons();
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://zgnpmogdjnnhpwewavnr.supabase.co/functions/v1/contact-form-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: '{{PROJECT_ID}}',
+            name: formData.get('name'),
+            email: formData.get('email'),
+            message: formData.get('message')
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          formStatus.textContent = 'Message sent successfully!';
+          formStatus.className = 'text-sm text-green-600';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = data.error || 'Failed to send message.';
+          formStatus.className = 'text-sm text-red-600';
+        }
+      } catch (error) {
+        formStatus.textContent = 'Network error. Please try again.';
+        formStatus.className = 'text-sm text-red-600';
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>
+</body>
+</html>
